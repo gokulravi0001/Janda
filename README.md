@@ -186,13 +186,23 @@ sudo systemctl enable --now discord-user-bot
    - `count` *(optional)*: Number of times to send the message (from `1` up to `1000`).
    - `channel` *(optional)*: Destination channel (defaults to the current chat context).
 
-### `/deletechannel`
-1. Run inside any Discord server channel: `/deletechannel`.
+### `/addchl`
+1. Run inside any Discord server: `/addchl`.
+2. Fill in the options:
+   - `name` *(required)*: Name of the channel to create (e.g. `general-chat`).
+   - `type` *(optional)*: Channel type — Text, Voice, Category, Announcement, Stage, or Forum (defaults to Text).
+   - `category` *(optional)*: Category to place the new channel under.
+   - `topic` *(optional)*: Topic or description for the channel.
+   - `reason` *(optional)*: Reason for creating the channel (logged in server Audit Log).
+3. *Note: Requires the bot to be an invited member of the server with **Manage Channels** permission.*
+
+### `/dltchl`
+1. Run inside any Discord server: `/dltchl`.
 2. Fill in the options:
    - `channel` *(optional)*: The channel you want to delete (defaults to the channel you run the command in).
-   - `reason` *(optional)*: Reason for deleting the channel (shown in server Audit Log).
+   - `reason` *(optional)*: Reason for deleting the channel (logged in server Audit Log).
 3. If deleting the current channel, the bot sends you a private DM confirmation before removing the channel.
-4. *Note: Requires the bot to be invited to the server with the **Manage Channels** permission.*
+4. *Note: Requires the bot to be an invited member of the server with **Manage Channels** permission.*
 
 ---
 

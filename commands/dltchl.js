@@ -1,5 +1,5 @@
 /**
- * /deletechannel Command
+ * /dltchl Command
  *
  * Allows authorized users to delete a channel from a server.
  * Requires the bot to be present in the server with Manage Channels permission.
@@ -16,7 +16,7 @@ const logger = require('../utils/logger');
 
 module.exports = {
   data: new SlashCommandBuilder()
-    .setName('deletechannel')
+    .setName('dltchl')
     .setDescription('Delete a channel from the server (requires Manage Channels permission)')
     // Configured for both User Install and Guild Install
     .setIntegrationTypes(
@@ -28,19 +28,19 @@ module.exports = {
     .addChannelOption((option) =>
       option
         .setName('channel')
-        .setDescription('Channel to delete (defaults to the current channel)')
+        .setDescription('Channel to delete (optional; defaults to the current channel)')
         .setRequired(false)
     )
     .addStringOption((option) =>
       option
         .setName('reason')
-        .setDescription('Reason for deleting the channel (logged in Audit Log)')
+        .setDescription('Reason for deleting the channel (optional; shown in Audit Log)')
         .setRequired(false)
         .setMaxLength(512)
     ),
 
   /**
-   * Executes the /deletechannel slash command.
+   * Executes the /dltchl slash command.
    * @param {import('discord.js').ChatInputCommandInteraction} interaction
    */
   async execute(interaction) {
@@ -71,7 +71,7 @@ module.exports = {
     }
 
     const channelOption = interaction.options.getChannel('channel');
-    const reason = interaction.options.getString('reason') || `Deleted by ${interaction.user.tag} (${interaction.user.id}) via /deletechannel`;
+    const reason = interaction.options.getString('reason') || `Deleted by ${interaction.user.tag} (${interaction.user.id}) via /dltchl`;
 
     // Resolve target channel
     let targetChannel = null;
