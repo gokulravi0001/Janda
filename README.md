@@ -176,28 +176,23 @@ sudo systemctl enable --now discord-user-bot
 
 ---
 
-## 💬 6. How to Use `/send`
+## 💬 6. How to Use Commands
 
-Once installed to your account and the bot is online:
-
+### `/send`
 1. Go to **any Discord server channel**, **Group DM**, or **Direct Message**.
-2. Type `/send` and press Enter or select it from the slash command menu.
+2. Type `/send` and press Enter.
 3. Fill in the options:
    - `message` *(required)*: The text you want the bot to send.
-   - `channel` *(optional)*: A target channel (defaults to the current chat context).
-4. Send the command.
+   - `count` *(optional)*: Number of times to send the message (from `1` up to `1000`).
+   - `channel` *(optional)*: Destination channel (defaults to the current chat context).
 
-### How it behaves:
-- **In any server where the bot is NOT a server member (Standard User Install):**
-  - The application delivers the message into the channel using Discord's interaction response mechanism.
-  - The message appears from your application.
-  - You receive an **ephemeral confirmation** (`✅ Success: Message sent successfully via application interaction.`) visible only to you.
-- **In servers where the bot is also present with standard channel access:**
-  - The application sends a standalone channel message.
-  - You receive an **ephemeral confirmation** (`✅ Success: Message sent successfully.`).
-- **If a different channel is specified:**
-  - The application attempts to deliver to that channel (requires bot access to that channel).
-  - You receive an ephemeral success or error notification explaining permissions.
+### `/deletechannel`
+1. Run inside any Discord server channel: `/deletechannel`.
+2. Fill in the options:
+   - `channel` *(optional)*: The channel you want to delete (defaults to the channel you run the command in).
+   - `reason` *(optional)*: Reason for deleting the channel (shown in server Audit Log).
+3. If deleting the current channel, the bot sends you a private DM confirmation before removing the channel.
+4. *Note: Requires the bot to be invited to the server with the **Manage Channels** permission.*
 
 ---
 
